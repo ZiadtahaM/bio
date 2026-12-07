@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>زياد طه | كل حاجة في لينك واحد</title>
+<meta name="description" content="زياد طه، مطوّر Full Stack JavaScript. شيك ليست مجاني، تسع خدمات بسعرها، مجتمع مستقلين، وخدمات سلة وزاتكا.">
+<meta name="theme-color" content="#070a12">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#070a12; --surface:#0f1422; --card:rgba(20,26,42,.72); --card-hover:rgba(30,39,64,.9);
+    --border:rgba(255,255,255,.08); --border-hover:rgba(99,102,241,.45);
+    --primary:#6366f1; --primary-dark:#4f46e5; --glow:rgba(99,102,241,.35);
+    --accent:#38bdf8; --green:#10b981; --purple:#a855f7;
+    --text:#f8fafc; --muted:#94a3b8; --dim:#64748b;
+    --r-sm:8px; --r-md:12px; --r-lg:18px;
+    --sans:'Inter',system-ui,-apple-system,'Segoe UI','Noto Sans Arabic',sans-serif;
+    --display:'Space Grotesk','Noto Kufi Arabic','Noto Sans Arabic',system-ui,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font:16px/1.65 var(--sans);
+       -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:-20% -10% auto -10%;height:70vh;z-index:0;
+    background:radial-gradient(60% 60% at 50% 0%,rgba(99,102,241,.22),transparent 70%),
+               radial-gradient(40% 40% at 85% 10%,rgba(168,85,247,.14),transparent 70%);
+    pointer-events:none}
+  .w{max-width:1120px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+  a{color:inherit;text-decoration:none}
+
+  .bar{position:relative;z-index:2;border-bottom:1px solid var(--border);backdrop-filter:blur(8px)}
+  .bar .in{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0}
+  .bar .nm{font-family:var(--display);font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+  .bar .ct{display:flex;gap:6px;background:rgba(255,255,255,.04);border:1px solid var(--border);
+           border-radius:var(--r-full,9999px);padding:4px}
+  .bar .ct button{background:none;border:0;font:inherit;font-size:13px;color:var(--muted);
+                  padding:6px 14px;border-radius:9999px;cursor:pointer}
+  .bar .ct button[aria-pressed=true]{background:var(--primary);color:#fff;font-weight:600}
+
+  .hero{padding:64px 0 40px}
+  .chip{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.12em;
+        text-transform:uppercase;color:#c7d2fe;background:rgba(99,102,241,.14);
+        border:1px solid rgba(99,102,241,.35);padding:6px 14px;border-radius:9999px}
+  h1{font-family:var(--display);font-size:clamp(34px,6vw,64px);line-height:1.06;letter-spacing:-.03em;
+     font-weight:700;margin:22px 0 0;max-width:20ch}
+  h1 em{font-style:normal;color:#a5b4fc}
+  .lead{font-size:17px;line-height:1.7;color:var(--muted);margin-top:20px;max-width:56ch}
+  .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;padding:13px 22px;
+       border-radius:var(--r-md);border:1px solid transparent;transition:.25s cubic-bezier(.16,1,.3,1)}
+  .btn-p{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;
+         box-shadow:0 10px 30px -12px var(--glow)}
+  .btn-p:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px var(--glow)}
+  .btn-g{background:rgba(255,255,255,.04);border-color:var(--border);color:var(--text)}
+  .btn-g:hover{border-color:var(--border-hover);background:rgba(99,102,241,.12)}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:8px 0 10px}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);padding:16px 18px}
+  .stat .k{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:700}
+  .stat .v{font-family:var(--display);font-size:16px;margin-top:6px;font-weight:600}
+
+  section{padding:52px 0 0}
+  .shead{display:flex;align-items:baseline;gap:16px;margin-bottom:22px}
+  .shead .no{font-family:var(--mono);font-size:13px;color:var(--primary);font-weight:700;letter-spacing:.1em}
+  .shead h2{font-family:var(--display);font-size:clamp(21px,3vw,28px);line-height:1.25;
+            letter-spacing:-.02em;font-weight:700}
+  .shead p{font-size:14.5px;color:var(--muted);margin-top:6px;font-weight:400}
+  .shead .txt{flex:1}
+  .shead::after{content:"";flex:0 0 1px;align-self:stretch}
+
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+
+  .card{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--border);
+        border-radius:var(--r-lg);padding:20px 20px 18px;transition:.25s cubic-bezier(.16,1,.3,1);
+        position:relative;overflow:hidden}
+  .card::after{content:"";position:absolute;inset:0 0 auto 0;height:1px;
+        background:linear-gradient(90deg,transparent,rgba(99,102,241,.6),transparent);opacity:0;transition:.25s}
+  .card:hover{background:var(--card-hover);border-color:var(--border-hover);transform:translateY(-3px)}
+  .card:hover::after{opacity:1}
+  .card .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .tag{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .price{font-family:var(--mono);font-size:12.5px;font-weight:700;color:#6ee7b7;
+         background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);
+         padding:3px 9px;border-radius:9999px;direction:ltr;unicode-bidi:isolate}
+  .price-free{color:#c7d2fe;background:rgba(99,102,241,.16);border-color:rgba(99,102,241,.4)}
+  .card h3{font-family:var(--display);font-size:18.5px;line-height:1.35;font-weight:700;letter-spacing:-.01em}
+  .card p{font-size:14.5px;line-height:1.6;color:var(--muted)}
+  .card .go{margin-top:auto;padding-top:10px;font-size:13.5px;font-weight:600;color:#a5b4fc;
+            display:inline-flex;align-items:center;gap:6px}
+  .card:hover .go{color:#c7d2fe}
+
+  .panel{margin-top:56px;border-radius:22px;border:1px solid rgba(99,102,241,.35);
+         background:linear-gradient(150deg,rgba(99,102,241,.22),rgba(168,85,247,.12) 60%,rgba(15,20,34,.6));
+         padding:40px 34px;position:relative;overflow:hidden}
+  .panel::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;
+         background:radial-gradient(circle,rgba(99,102,241,.35),transparent 70%);
+         top:-160px;inset-inline-start:-80px}
+  .panel .in{position:relative;z-index:1;max-width:64ch}
+  .panel .kick{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#c7d2fe;font-weight:700}
+  .panel h2{font-family:var(--display);font-size:clamp(23px,3.6vw,34px);line-height:1.2;letter-spacing:-.02em;
+            margin:12px 0 0;font-weight:700}
+  .panel p{color:#cbd5e1;margin-top:14px;font-size:15.5px;line-height:1.7}
+  .panel .row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:24px}
+  .panel .amt{font-family:var(--display);font-size:26px;font-weight:700}
+
+  .close{margin-top:20px;border-radius:22px;border:1px solid var(--border);background:var(--surface);
+         padding:38px 34px}
+  .close h2{font-family:var(--display);font-size:clamp(22px,3.4vw,30px);line-height:1.22;letter-spacing:-.02em;
+            max-width:26ch;font-weight:700}
+  .close p{color:var(--muted);margin-top:12px;max-width:56ch;font-size:15px}
+
+  footer{border-top:1px solid var(--border);margin-top:64px;padding:26px 0 48px;
+         display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+         font-size:12.5px;color:var(--dim)}
+  .ltr{unicode-bidi:isolate;direction:ltr}
+  [hidden]{display:none!important}
+
+  @media(max-width:900px){
+    .g3{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:720px){
+    .hero{padding:44px 0 30px}
+    .stats,.g2,.g3{grid-template-columns:1fr}
+    .shead{flex-wrap:wrap;gap:10px}
+    .panel,.close{padding:28px 22px;border-radius:18px}
+    .card{padding:18px}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="w"><div class="in">
+  <div class="nm" data-l="ar">زياد طه</div><div class="nm" data-l="en" hidden>Ziad Taha</div>
+  <div class="ct"><button id="bAr" aria-pressed="true">العربية</button><button id="bEn" aria-pressed="false">English</button></div>
+</div></div></div>
+
+<div class="w">
+  <div class="hero">
+    <span class="chip" data-l="ar">روابط، ٢٠٢٦</span><span class="chip" data-l="en" hidden>Links, 2026</span>
+    <h1 data-l="ar">كل حاجة بعملها،<br><em>من لينك واحد.</em></h1>
+    <h1 data-l="en" hidden>Everything I make,<br><em>from one link.</em></h1>
+    <p class="lead" data-l="ar">مطوّر <span class="ltr">Full Stack JavaScript</span>: واجهات <span class="ltr">Angular</span> وواجهات <span class="ltr">NestJS</span>. شيك ليست مجاني للمستقلين، وتسع خدمات بسعرها، ومجتمع على ديسكورد، وخدمات على متاجر سلة.</p>
+    <p class="lead" data-l="en" hidden><span class="ltr">Full Stack JavaScript</span> developer: <span class="ltr">Angular</span> interfaces and <span class="ltr">NestJS</span> APIs. A free checklist for freelancers, nine priced services, a Discord community, and Salla store services.</p>
+    <div class="acts">
+      <a class="btn btn-p" href="checklist.html" data-l="ar">ابدأ بالشيك ليست</a><a class="btn btn-p" href="checklist.html" data-l="en" hidden>Start with the checklist</a>
+      <a class="btn btn-g" href="#s" data-l="ar">الخدمات التسعة</a><a class="btn btn-g" href="#s" data-l="en" hidden>The nine services</a>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="k" data-l="ar">التخصص</div><div class="k" data-l="en" hidden>Focus</div><div class="v"><span class="ltr">Angular + NestJS</span></div></div>
+    <div class="stat"><div class="k" data-l="ar">الشغل</div><div class="k" data-l="en" hidden>Work</div><div class="v" data-l="ar">عن بُعد</div><div class="v" data-l="en" hidden>Remote</div></div>
+    <div class="stat"><div class="k" data-l="ar">الأسعار</div><div class="k" data-l="en" hidden>Prices</div><div class="v" data-l="ar">مكتوبة قبل الشغل</div><div class="v" data-l="en" hidden>Written before work starts</div></div>
+  </div>
+
+  <section id="f">
+    <div class="shead"><span class="no">01</span><div class="txt">
+      <h2 data-l="ar">لو بتشتغل فريلانس أو لسه بتبدأ</h2>
+      <h2 data-l="en" hidden>If you freelance, or you are starting out</h2>
+      <p data-l="ar">حاجتين: واحدة مجانية تبدأ بيها، وواحدة بفلوس لما تحتاج مراجعة وشغل زيادة.</p>
+      <p data-l="en" hidden>Two things: one free to start with, one paid when you need review and more work.</p>
+    </div></div>
+    <div class="grid g2">
+      <a class="card" href="checklist.html">
+        <div class="top"><span class="tag" data-l="ar">شيك ليست</span><span class="tag" data-l="en" hidden>Checklist</span><span class="price price-free" data-l="ar">مجاني</span><span class="price price-free" data-l="en" hidden>Free</span></div>
+        <h3 data-l="ar">7 أسئلة قبل ما تقبل أي مشروع</h3>
+        <h3 data-l="en" hidden>Seven questions before you accept a project</h3>
+        <p data-l="ar">صفحة واحدة تفتحها وتقراها في دقيقتين، وتوفر عليك مشروع بياخد أسبوع وبيخلص بسعر أقل.</p>
+        <p data-l="en" hidden>One page you can open and read in two minutes, and it saves you a project that runs a week and settles for less.</p>
+        <span class="go" data-l="ar">افتح الشيك ليست ←</span><span class="go" data-l="en" hidden>Open the checklist →</span>
+      </a>
+      <a class="card" href="https://discord.gg/nGTRkS6HD">
+        <div class="top"><span class="tag" data-l="ar">ديسكورد</span><span class="tag" data-l="en" hidden>Discord</span><span class="price">120 EGP / mo</span></div>
+        <h3 data-l="ar">مجتمع المستقلين على ديسكورد</h3>
+        <h3 data-l="en" hidden>The freelancers community on Discord</h3>
+        <p data-l="ar">مجتمع لسه في أوله: مراجعة كود من مطوّرين شغالين بالفعل، وشغل زيادة لما يزيد عندهم.</p>
+        <p data-l="en" hidden>A community that is just starting: code review from developers who are already working, and overflow work when they have more than they can take.</p>
+        <span class="go" data-l="ar">الدخول من هنا ←</span><span class="go" data-l="en" hidden>Join here →</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="k">
+    <div class="shead"><span class="no">02</span><div class="txt">
+      <h2 data-l="ar">حقيبتين جاهزتين، الدفع عليهما من المتجر</h2>
+      <h2 data-l="en" hidden>Two ready kits, paid for on the store</h2>
+      <p data-l="ar">مستندات مكتوبة تفتحها وتستخدمها في نفس اليوم: واحدة بالعربي وواحدة بالإنجليزي.</p>
+      <p data-l="en" hidden>Written documents you open and use the same day: one in Arabic, one in English.</p>
+    </div></div>
+    <div class="grid g2">
+      <a class="card" href="https://ziadtaham.github.io/bio/kits/">
+        <div class="top"><span class="tag" data-l="ar">حقيبة</span><span class="tag" data-l="en" hidden>Kit</span></div>
+        <h3 data-l="ar">حقيبة العرض والمقترح للمستقل</h3>
+        <h3 data-l="en" hidden>Freelance proposal kit, Arabic</h3>
+        <p data-l="ar">11 مستند بالعربي: من أول رد على العميل لحد محضر إغلاق المشروع، والدفع على المتجر.</p>
+        <p data-l="en" hidden>Eleven documents in Arabic, from the first client reply to the closing sign-off. Payment on the store.</p>
+        <span class="go" data-l="ar">الصفحة على المتجر ←</span><span class="go" data-l="en" hidden>The page on the store →</span>
+      </a>
+      <a class="card" href="https://ziadtaham.github.io/bio/kits/en.html">
+        <div class="top"><span class="tag" data-l="ar">حقيبة</span><span class="tag" data-l="en" hidden>Kit</span></div>
+        <h3 data-l="ar"><span class="ltr">Freelance Proposal Kit</span> بالإنجليزي</h3>
+        <h3 data-l="en" hidden>Freelance Proposal Kit, English</h3>
+        <p data-l="ar">سبع مستندات في 11 ملف، بالإنجليزي، من أول محادثة لحد نطاق موقّع.</p>
+        <p data-l="en" hidden>Seven documents in eleven files, in English, from the first conversation to a signed scope.</p>
+        <span class="go" data-l="ar">الصفحة على المتجر ←</span><span class="go" data-l="en" hidden>The page on the store →</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="s">
+    <div class="shead"><span class="no">03</span><div class="txt">
+      <h2 data-l="ar">خدمات جاهزة، بسعر مكتوب، تشتريها من غير ما تكلمني</h2>
+      <h2 data-l="en" hidden>Ready services, priced, bought without talking to me first</h2>
+      <p data-l="ar">تسع خدمات على نافذلي. كل واحدة بصفحتها وسعرها، والدفع عليها مباشرة.</p>
+      <p data-l="en" hidden>Nine services on Nafezly. Each has its own page and price, and you pay there directly.</p>
+    </div></div>
+    <div class="grid g3">
+      <a class="card" href="https://nafezly.com/service/109751">
+        <div class="top"><span class="tag" data-l="ar">صفحة هبوط</span><span class="tag" data-l="en" hidden>Landing page</span><span class="price">25 $</span></div>
+        <h3 data-l="ar">تصميم وبرمجة صفحة هبوط (Landing Page) بـ Angular</h3>
+        <h3 data-l="en" hidden>A landing page designed and built in Angular</h3>
+        <span class="go" data-l="ar">الصفحة على نافذلي ←</span><span class="go" data-l="en" hidden>Its page on Nafezly →</span>
+      </a>
+      <a class="card" href="https://nafezly.com/service/112934">
+        <div class="top"><span class="tag" data-l="ar">أتمتة</span><span class="tag" data-l="en" hidden>Automation</span><span class="price">50 $</span></div>
+        <h3 data-l="ar">أتمتة سير العمل بالذكاء الاصطناعي (Make / Zapier / كود)</h3>
+        <h3 data-l="en" hidden>Workflow automation with AI (Make, Zapier or code)</h3>
+        <span class="go" data-l="ar">الصفحة على نافذلي ←</span><span class="go" data-l="en" hidden>Its page on Nafezly →</span>
+      </a>
+      <a class="card" href="https://nafezly.com/service/112936">
+        <div class="top"><span class="tag" data-l="ar">واجهة برمجية</span><span class="tag" data-l="en" hidden>API</span><span class="price">100 $</span></div>
+        <h3 data-l="ar">تطوير واجهة برمجية NestJS بـ Node.js و TypeScript</h3>
+        <h3 data-l="en" hidden>A NestJS API built with Node.js and TypeScript</h3>
+        <span class="go" data-l="ar">الصفحة على نافذلي ←</span><span class="go" data-l="en" hidden>Its page on Nafezly →</span>
+      </a>
+      <a class="card" href="https://nafezly.com/service/112937">
+        <div class="top"><span class="tag" data-l="ar">واجهة متجر</span><span class="tag" data-l="en" hidden>Storefront</span><span class="price">75 $</span></div>
+        <h3 data-l="ar">تطوير واجهة متجر أو موقع بـ Angular و TypeScript</h3>
+        <h3 data-l="en" hidden>A store or site front end built with Angular and TypeScript</h3>
+        <span class="go" data-l="ar">الصفحة على نافذلي ←</span><span class="go" data-l="en" hidden>Its page on Nafezly →</span>
+      </a>
+      <a class="card" href="https://nafezly.com/service/113652">
+        <div class="top"><span class="tag" data-l="ar">توجيه</span><span class="tag" data-l="en" hidden>Guidance</span><span class="price">25 $</span></div>
+        <h3 data-l="ar">توجيه فريلانسر جديد لأول مشروع (بروفايل + عرض سعر + خطة)</h3>
+        <h3 data-l="en" hidden>A new freelancer guided to a first project (profile, quote, plan)</h3>
+        <span class="go" data-l="ar">الصفحة على نافذلي ←</span><span class="go" data-l="en" hidden>Its page on Nafezly →</span>
+      </a>
+      <a class="card" href="https://nafezly.com/service/114354">
+        <div class="top"><span class="tag" data-l="ar">سلة</span><span class="tag" data-l="en" hidden>Salla</span><span class="price">50 $</span></div>
+        <h3 data-l="ar">تخصيص تصميم متجر سلة (CSS و JS مع RTL وتجاوب)</h3>
+        <h3 data-l="en" hidden>Salla store design customization (CSS and JS, RTL, responsive)</h3>
+        <span class="go" data-l="ar">الصفحة على نافذلي ←</span><span class="go" data-l="en" hidden>Its page on Nafezly →</span>
+      </a>
+      <a class="card" href="https://nafezly.com/service/114380">
+        <div class="top"><span class="tag" data-l="ar">زاتكا</span><span class="tag" data-l="en" hidden>ZATCA</span><span class="price">100 $</span></div>
+        <h3 data-l="ar">ربط متجر سلة بالفاتورة الإلكترونية زاتكا (المرحلة الثانية)</h3>
+        <h3 data-l="en" hidden>Connecting a Salla store to ZATCA e-invoicing (phase two)</h3>
+        <span class="go" data-l="ar">الصفحة على نافذلي ←</span><span class="go" data-l="en" hidden>Its page on Nafezly →</span>
+      </a>
+      <a class="card" href="https://nafezly.com/service/114878">
+        <div class="top"><span class="tag" data-l="ar">مراجعة</span><span class="tag" data-l="en" hidden>Review</span><span class="price">15 $</span></div>
+        <h3 data-l="ar">مراجعة متجرك الإلكتروني: تقرير عشر نقاط في 24 ساعة</h3>
+        <h3 data-l="en" hidden>A review of your online store: a ten-point report in 24 hours</h3>
+        <span class="go" data-l="ar">الصفحة على نافذلي ←</span><span class="go" data-l="en" hidden>Its page on Nafezly →</span>
+      </a>
+      <a class="card" href="https://nafezly.com/service/115645">
+        <div class="top"><span class="tag" data-l="ar">تدقيق</span><span class="tag" data-l="en" hidden>Audit</span><span class="price">50 $</span></div>
+        <h3 data-l="ar">تدقيق شامل لموقعك أو متجر سلة: 300 نقطة فحص مع تقرير مكتوب مرتب بالأثر خلال 3 أيام</h3>
+        <h3 data-l="en" hidden>A full audit of your site or Salla store: 300 checks, a written report ranked by impact, in 3 days</h3>
+        <span class="go" data-l="ar">الصفحة على نافذلي ←</span><span class="go" data-l="en" hidden>Its page on Nafezly →</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="c">
+    <div class="shead"><span class="no">04</span><div class="txt">
+      <h2 data-l="ar">عندك متجر سلة أو مشروع محتاج شغل</h2>
+      <h2 data-l="en" hidden>If you run a Salla store, or you need work done</h2>
+      <p data-l="ar">خدمتان بسعر مكتوب، وشغل موصوف من الكود نفسه.</p>
+      <p data-l="en" hidden>Two services with the price written down, and work described from its own code.</p>
+    </div></div>
+    <div class="grid g2">
+      <a class="card" href="https://ziadtaham.github.io/shop/">
+        <div class="top"><span class="tag" data-l="ar">خدمات</span><span class="tag" data-l="en" hidden>Services</span><span class="price">from 60 $</span></div>
+        <h3 data-l="ar">خدمات سلة وزاتكا</h3>
+        <h3 data-l="en" hidden>Salla and ZATCA services</h3>
+        <p data-l="ar">من ٦٠ دولارًا لتخصيص قالب متجر سلة، ومن ١٢٠ دولارًا لإعداد جسر زاتكا. كل سعر مكتوب بشموله وما لا يشمله.</p>
+        <p data-l="en" hidden>From $60 for Salla theme customization, from $120 for ZATCA bridge setup. Every price says what it covers and what it does not.</p>
+        <span class="go" data-l="ar">الصفحة والأسعار ←</span><span class="go" data-l="en" hidden>The page and the prices →</span>
+      </a>
+      <a class="card" href="https://ziadtaham.github.io/bio/portfolio/#work">
+        <div class="top"><span class="tag" data-l="ar">الأعمال</span><span class="tag" data-l="en" hidden>Work</span></div>
+        <h3 data-l="ar">الأعمال</h3>
+        <h3 data-l="en" hidden>The work</h3>
+        <p data-l="ar">أربعة مشاريع في الصفحة، كل واحد موصوف من الكود، ومعه حدوده وما لم يُتحقق منه.</p>
+        <p data-l="en" hidden>Four projects on the page, each described from its code, with its limits and what is not verified.</p>
+        <span class="go" data-l="ar">شوف الأعمال ←</span><span class="go" data-l="en" hidden>See the work →</span>
+      </a>
+      <a class="card" href="https://ziadtaham.github.io/bio/portfolio/#code">
+        <div class="top"><span class="tag" data-l="ar">الكود</span><span class="tag" data-l="en" hidden>Code</span></div>
+        <h3 data-l="ar">الكود والمشاريع</h3>
+        <h3 data-l="en" hidden>Code and projects</h3>
+        <p data-l="ar">المستودعات اللي في الصفحة، مفتوحة للقراءة.</p>
+        <p data-l="en" hidden>The repositories linked from that page, open to read.</p>
+        <span class="go" data-l="ar">افتح القسم ←</span><span class="go" data-l="en" hidden>Open the section →</span>
+      </a>
+      <a class="card" href="https://github.com/ZiadtahaM">
+        <div class="top"><span class="tag" data-l="ar">مستودعات</span><span class="tag" data-l="en" hidden>Repos</span></div>
+        <h3><span class="ltr">GitHub</span></h3>
+        <p data-l="ar">المستودعات، بما فيها المشاريع اللي فوق.</p>
+        <p data-l="en" hidden>The repositories, including the projects above.</p>
+        <span class="go" data-l="ar">افتح GitHub ←</span><span class="go" data-l="en" hidden>Open GitHub →</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="panel" id="community"><div class="in">
+    <div class="kick" data-l="ar">الخطوة اللي بفلوس</div><div class="kick" data-l="en" hidden>The paid step</div>
+    <h2 data-l="ar">المجتمع على ديسكورد: مراجعة كود وشغل زيادة، من مطوّرين شغالين بالفعل.</h2>
+    <h2 data-l="en" hidden>The Discord community: code review and overflow work, from developers who are already working.</h2>
+    <p data-l="ar">المجتمع لسه في أوله، فمفيش أرقام ولا وعود بنتايج. اللي بتدفعه بيقابل مراجعة حقيقية على كودك، وسؤال بيرد عليه حد شغال في السوق، وشغل بيدخل لما يكون فيه زيادة عند حد.</p>
+    <p data-l="en" hidden>The community is just starting, so there are no numbers and no promises about results. What you pay for is a real review of your code, an answer from someone working in the market, and work that comes in when someone has more than they can take.</p>
+    <div class="row">
+      <span class="amt" data-l="ar">١٢٠ جنيه في الشهر</span><span class="amt" data-l="en" hidden>120 EGP a month</span>
+      <a class="btn btn-p" href="https://discord.gg/nGTRkS6HD" data-l="ar">الدخول من هنا</a>
+      <a class="btn btn-p" href="https://discord.gg/nGTRkS6HD" data-l="en" hidden>Join here</a>
+    </div>
+  </div></div>
+
+  <div class="close">
+    <div class="kick" style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#a5b4fc;font-weight:700" data-l="ar">تبدأ منين</div>
+    <div class="kick" style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#a5b4fc;font-weight:700" data-l="en" hidden>Where to start</div>
+    <h2 data-l="ar">لو مش عارف تبدأ منين، ابدأ بالشيك ليست. مجانية، ومحتاجة دقيقتين.</h2>
+    <h2 data-l="en" hidden>If you do not know where to start, start with the checklist. It is free and it takes two minutes.</h2>
+    <p data-l="ar">سبع أسئلة تسألها للعميل قبل ما تقبل المشروع، مرتبة بالترتيب اللي بيوفر الفلوس.</p>
+    <p data-l="en" hidden>Seven questions to ask a client before you accept a project, in the order that saves money.</p>
+    <div class="acts" style="margin-top:22px">
+      <a class="btn btn-p" href="checklist.html" data-l="ar">افتح الشيك ليست</a>
+      <a class="btn btn-p" href="checklist.html" data-l="en" hidden>Open the checklist</a>
+    </div>
+  </div>
+
+  <footer>
+    <div data-l="ar">زياد طه، مطوّر <span class="ltr">Full Stack JavaScript</span>.</div>
+    <div data-l="en" hidden>Ziad Taha, <span class="ltr">Full Stack JavaScript</span> developer.</div>
+    <div data-l="ar">كل لينك هنا بيفتح صفحة على الموقع ده أو على <span class="ltr">GitHub</span>.</div>
+    <div data-l="en" hidden>Every link here opens a page on this site or on <span class="ltr">GitHub</span>.</div>
+  </footer>
+</div>
+
+<script>
+function show(l){
+  document.documentElement.lang=l;
+  document.documentElement.dir=(l==="ar")?"rtl":"ltr";
+  document.querySelectorAll("[data-l]").forEach(function(e){e.hidden=e.dataset.l!==l});
+  document.getElementById("bAr").setAttribute("aria-pressed",l==="ar");
+  document.getElementById("bEn").setAttribute("aria-pressed",l==="en");
+}
+document.getElementById("bAr").onclick=function(){show("ar")};
+document.getElementById("bEn").onclick=function(){show("en")};
+show("ar");
+</script>
+</body>
+</html>
