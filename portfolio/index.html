@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ziad Taha, web products for Arabic-first businesses</title>
+<meta name="description" content="Arabic-first storefronts, dashboards and admin tools. Angular front ends and NestJS APIs, right to left from the first line of CSS.">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  :root{
+    --paper:#F8F4D5; --paper2:#EFEAC9; --khaki:#C4B9A5;
+    --blue:#354388; --navy:#1B255C; --muted:#60688E;
+    --ink:#14161F; --rule:rgba(27,37,92,.20);
+  }
+  body{background:var(--paper);color:var(--ink);
+       font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+       -webkit-font-smoothing:antialiased}
+  .w{max-width:1000px;margin:0 auto;padding:0 24px}
+  a{color:inherit;text-decoration:none}
+  .u{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  .u:hover{text-decoration-thickness:2px}
+
+  .bar{border-bottom:1px solid var(--navy)}
+  .bar .in{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0}
+  .bar .nm{font-size:14px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--navy)}
+  .bar .ct{font-size:13px;color:var(--muted)}
+
+  .cover{display:grid;grid-template-columns:1fr 268px;gap:0;align-items:stretch;
+         border-bottom:1px solid var(--navy)}
+  .cover .left{padding:54px 40px 48px 0}
+  .kick{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--blue)}
+  h1{font-size:clamp(34px,6.4vw,58px);line-height:1.02;letter-spacing:-.035em;font-weight:800;
+     color:var(--navy);margin:18px 0 0;max-width:15ch}
+  .lead{font-size:17px;line-height:1.55;color:#2b2f3d;margin-top:20px;max-width:46ch}
+  .acts{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:26px;font-size:15px;font-weight:700;color:var(--navy)}
+  .acts a{border-bottom:2px solid var(--blue);padding-bottom:2px}
+
+  .toc{background:var(--blue);color:#fff;padding:30px 26px 26px;display:flex;flex-direction:column}
+  .toc .h{font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#c7cdf0;
+          padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.35)}
+  .toc a{display:flex;gap:12px;align-items:baseline;padding:11px 0;
+         border-bottom:1px solid rgba(255,255,255,.18);font-size:15px;font-weight:600}
+  .toc a:last-child{border-bottom:0}
+  .toc a span{font-size:11px;letter-spacing:.12em;color:#b9c0ea;font-weight:700}
+  .toc a:hover{color:#fff;background:rgba(255,255,255,.07)}
+
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--rule);background:var(--paper2)}
+  .facts div{padding:18px 20px;border-right:1px solid var(--rule)}
+  .facts div:last-child{border-right:0}
+  .facts .k{font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+  .facts .v{font-size:15px;color:var(--navy);margin-top:5px;font-weight:600}
+
+  section{padding:52px 0 0}
+  .shead{display:grid;grid-template-columns:84px 1fr;gap:18px;align-items:end;
+         border-bottom:2px solid var(--navy);padding-bottom:10px}
+  .shead .no{font-size:42px;font-weight:800;line-height:.82;color:var(--blue);letter-spacing:-.05em}
+  .shead h2{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--navy)}
+  .shead p{font-size:14px;color:var(--muted);margin-top:4px;font-weight:400;letter-spacing:0;text-transform:none}
+
+  .work{display:grid;grid-template-columns:1fr 1fr;gap:34px 40px;padding:30px 0 8px}
+  .item{border-top:1px solid var(--rule);padding-top:16px}
+  .item img{width:100%;height:auto;display:block;border:1px solid var(--navy);background:#fff}
+  .item .tag{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+             font-weight:700;margin-top:14px}
+  .item h3{font-size:21px;line-height:1.2;letter-spacing:-.02em;font-weight:800;color:var(--navy);margin:5px 0 7px}
+  .item p{font-size:14.5px;line-height:1.5;color:#2b2f3d}
+  .item p + p{margin-top:7px}
+  .item .lim{font-size:13px;color:var(--muted)}
+
+  .code{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+  .cd{border-top:1px solid var(--rule);padding:15px 0 17px}
+  .cd .hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .cd b{font-size:16px;font-weight:800;color:var(--navy);letter-spacing:-.01em}
+  .cd .r{font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.1em;
+         border-bottom:1px solid var(--blue)}
+  .cd span{display:block;font-size:13.5px;line-height:1.5;color:var(--muted);margin-top:5px}
+
+  .blue{background:var(--blue);color:#fff;margin-top:56px}
+  .blue .in{padding:44px 0 46px}
+  .blue .kick{color:#c7cdf0}
+  .blue h2{font-size:clamp(24px,4.4vw,36px);line-height:1.06;letter-spacing:-.03em;font-weight:800;
+           color:#fff;margin:14px 0 0;max-width:22ch}
+  .svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:32px;
+        border-top:1px solid rgba(255,255,255,.3)}
+  .svc{padding:22px 22px 4px 0;border-right:1px solid rgba(255,255,255,.2)}
+  .svc:last-child{border-right:0;padding-right:0}
+  .svc .n{font-size:11px;letter-spacing:.18em;font-weight:700;color:#c7cdf0}
+  .svc h3{font-size:18px;font-weight:800;letter-spacing:-.01em;margin:9px 0 8px;color:#fff}
+  .svc p{font-size:14px;line-height:1.5;color:#dfe3f5}
+  .blue .fine{font-size:13.5px;color:#c7cdf0;margin-top:22px;max-width:70ch}
+
+  .steps{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:8px}
+  .st{border-top:1px solid var(--rule);padding:17px 0 19px;display:grid;grid-template-columns:46px 1fr;gap:12px}
+  .st .n{font-size:27px;font-weight:800;color:var(--blue);letter-spacing:-.04em;line-height:1}
+  .st p{font-size:15px;line-height:1.5;color:#2b2f3d}
+
+  .close{background:var(--navy);color:#fff;margin-top:56px}
+  .close .in{padding:48px 0 46px}
+  .close .kick{color:#aab2e0}
+  .close h2{font-size:clamp(26px,5vw,40px);line-height:1.05;letter-spacing:-.03em;font-weight:800;
+            margin:14px 0 0;max-width:20ch;color:#fff}
+  .close .hint{font-size:15px;color:#c7cdf0;margin-top:18px;max-width:54ch}
+  .close .mail{display:inline-block;font-size:clamp(17px,3.2vw,24px);font-weight:700;margin-top:22px;
+               border-bottom:2px solid #F8F4D5;padding-bottom:3px;color:#fff}
+  .close .ph{font-size:15px;color:#c7cdf0;margin-top:12px}
+  footer{padding:22px 0 44px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;
+         gap:14px;flex-wrap:wrap;border-top:1px solid var(--rule);margin-top:0}
+  .ltr{unicode-bidi:isolate;direction:ltr}
+
+  @media(max-width:820px){
+    .cover{grid-template-columns:1fr}
+    .cover .left{padding:36px 0 30px}
+    .toc{padding:22px 20px 20px}
+    .facts{grid-template-columns:1fr}
+    .facts div{border-right:0;border-bottom:1px solid var(--rule);display:block;padding:12px 20px}
+    .facts div:last-child{border-bottom:0}
+    .facts .v{margin-top:3px;text-align:left;white-space:nowrap}
+    .work,.code,.svcs,.steps{grid-template-columns:1fr}
+    .svc{border-right:0;border-bottom:1px solid rgba(255,255,255,.2);padding:18px 0}
+    .svc:last-child{border-bottom:0}
+    .shead{grid-template-columns:56px 1fr;gap:12px}
+    .shead .no{font-size:32px}
+    .item h3{font-size:19px}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="w"><div class="in">
+  <div class="nm">Ziad Taha</div>
+  <div class="ct"><a class="u" href="mailto:ziad.taha3456@gmail.com">ziad.taha3456@gmail.com</a></div>
+</div></div></div>
+
+<div class="w">
+  <div class="cover">
+    <div class="left">
+      <div class="kick">Portfolio, 2026</div>
+      <h1>I build Arabic-first web products.</h1>
+      <p class="lead">Storefronts, dashboards and admin tools. Angular front ends and NestJS APIs, right to left from the first line of CSS. Two years with Angular, one with NestJS.</p>
+      <div class="acts">
+        <a href="mailto:ziad.taha3456@gmail.com">Email me</a>
+        <a href="https://github.com/ZiadtahaM">GitHub</a>
+        <a href="#work">See the work</a>
+      </div>
+    </div>
+    <nav class="toc">
+      <div class="h">Contents</div>
+      <a href="#work"><span>01</span>Selected work</a>
+      <a href="#code"><span>02</span>Code you can read</a>
+      <a href="#services"><span>03</span>What I take on</a>
+      <a href="#process"><span>04</span>How I work</a>
+      <a href="#contact"><span>05</span>Contact</a>
+    </nav>
+  </div>
+
+  <div class="facts">
+    <div><div class="k">Availability</div><div class="v">Remote, worldwide</div></div>
+    <div><div class="k">Languages</div><div class="v">Arabic, English</div></div>
+    <div><div class="k">Reply time</div><div class="v">Same day</div></div>
+  </div>
+
+  <section id="work">
+    <div class="shead"><div class="no">01</div><div><h2>Selected work</h2><p>Each one says what it is and what it is not.</p></div></div>
+    <div class="work">
+
+      <div class="item">
+        <img src="assets/work/akasiagum.jpg" alt="akasiagum.com storefront" width="1600" height="1000" loading="lazy">
+        <div class="tag">Client work, live</div>
+        <h3>akasiagum.com</h3>
+        <p>Arabic-first storefront for a jewellery client: categories, product pages, offers and a WhatsApp order path, running on their own domain.</p>
+      </div>
+
+      <div class="item">
+        <img src="assets/work/bayt.jpg" alt="BAYT brokerage dashboard" width="1200" height="750" loading="lazy">
+        <div class="tag">Client work, private</div>
+        <h3>BAYT</h3>
+        <p>A brokerage CRM. It scores the WhatsApp conversations brokers have with buyers, then shows the manager which leads are being worked and which are being dropped.</p>
+        <p class="lim">Private client work, so no public demo. Walkthrough on a call.</p>
+      </div>
+
+      <div class="item">
+        <img src="assets/work/salla-twilight.jpg" alt="Salla Twilight Luxury theme" width="1600" height="1000" loading="lazy">
+        <div class="tag">Salla theme</div>
+        <h3>Salla Twilight Luxury</h3>
+        <p>Arabic luxury theme for a Salla store, built on Twig templates and the Salla theme schema.</p>
+        <p class="lim">The theme source is private. The screenshot is the theme running, not a store I operate.</p>
+      </div>
+
+      <div class="item">
+        <img src="assets/work/as-shifa-ehr.jpg" alt="As-Shifa EHR dashboard" width="1600" height="1000" loading="lazy">
+        <div class="tag">Prototype</div>
+        <h3>As-Shifa EHR</h3>
+        <p>Clinical records dashboard: patients, appointments, visits and prescriptions in one screen, in HTML, CSS and vanilla JavaScript with no framework.</p>
+        <p class="lim">A first-pass interface, not a deployed clinic system. No patient data, no hosting claim.</p>
+      </div>
+
+      <div class="item">
+        <img src="assets/work/al-baraa-academy.jpg" alt="Al-Baraa Academy admin screen" width="1600" height="1000" loading="lazy">
+        <div class="tag">Prototype</div>
+        <h3>Al-Baraa Academy OS</h3>
+        <p>Education administration: enrolment, prepaid lesson minutes and teacher payouts, with an Arabic interface. React on Cloudflare D1.</p>
+        <p class="lim">Prototype. Security and deployment work is still open, and no academy is running on it.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="code">
+    <div class="shead"><div class="no">02</div><div><h2>Code you can read</h2><p>Public repositories, with the limits written down.</p></div></div>
+    <div class="code">
+      <div class="cd"><div class="hd"><b>FaceMark</b><a class="r" href="https://github.com/ZiadtahaM/FaceMark">repo</a></div><span>NestJS attendance API with JWT auth, MySQL models and a separate Python recognition service. 45 Jest tests passing locally. Hosting and end-to-end recognition are not verified.</span></div>
+      <div class="cd"><div class="hd"><b>ZATCA Salla bridge</b><a class="r" href="https://github.com/ZiadtahaM/zatca-salla-bridge">repo</a></div><span>NestJS service that sends Salla orders to the ZATCA Phase 2 API, signing the raw request body with HMAC-SHA256. No certification claimed.</span></div>
+      <div class="cd"><div class="hd"><b>Angular SSR storefront</b><a class="r" href="https://github.com/ZiadtahaM/ecommerce-fullstack-app">repo</a></div><span>Angular 17 with server-side rendering: product, account, cart and wishlist screens against a third-party commerce API. Front end, not a commerce backend.</span></div>
+      <div class="cd"><div class="hd"><b>Portfolio-3D</b><a class="r" href="https://github.com/ZiadtahaM/Portfolio-3D">repo</a></div><span>React, TypeScript and Three.js with particle scenes and a WebGL fallback. A browser graphics sample.</span></div>
+    </div>
+  </section>
+</div>
+
+<div class="blue" id="services"><div class="w"><div class="in">
+  <div class="kick">03 / What I take on</div>
+  <h2>Scoped before it starts, not guessed at.</h2>
+  <div class="svcs">
+    <div class="svc"><div class="n">01</div><h3>Business websites</h3><p>Arabic or English pages for a business, restaurant or freelancer, with a structure that leads somewhere and a working contact path.</p></div>
+    <div class="svc"><div class="n">02</div><h3>Angular interfaces</h3><p>Forms, dashboards, account screens and the API wiring behind them.</p></div>
+    <div class="svc"><div class="n">03</div><h3>Backend features</h3><p>Scoped NestJS or Node work: validation, persistence, integrations, signed webhooks.</p></div>
+  </div>
+  <p class="fine">Payments, hosting, revisions and maintenance are agreed per project, not assumed. A sample interface is not a finished system.</p>
+</div></div></div>
+
+<div class="w">
+  <section id="process">
+    <div class="shead"><div class="no">04</div><div><h2>How I work</h2><p>Four steps, in this order, every time.</p></div></div>
+    <div class="steps">
+      <div class="st"><div class="n">01</div><p>Write down the workflow, the inputs, the outputs and what is out of scope.</p></div>
+      <div class="st"><div class="n">02</div><p>Agree milestones, budget and the checks that count as done, before I start.</p></div>
+      <div class="st"><div class="n">03</div><p>Build the agreed scope and show it running on sample data.</p></div>
+      <div class="st"><div class="n">04</div><p>Hand over with setup notes and an honest list of what is still open.</p></div>
+    </div>
+  </section>
+</div>
+
+<div class="close" id="contact"><div class="w"><div class="in">
+  <div class="kick">05 / Contact</div>
+  <h2>Send the workflow, the budget and the deadline.</h2>
+  <p class="hint">I will tell you whether it fits and what it would take.</p>
+  <a class="mail" href="mailto:ziad.taha3456@gmail.com">ziad.taha3456@gmail.com</a>
+  <div class="ph"><span class="ltr">+20 102 878 5511</span></div>
+</div></div></div>
+
+<div class="w"><footer>
+  <div>Ziad Taha, Full Stack JavaScript developer</div>
+  <div>Remote, worldwide &middot; December 2026</div>
+</footer></div>
+
+</body>
+</html>
