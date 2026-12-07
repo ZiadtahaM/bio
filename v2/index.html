@@ -3,162 +3,120 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>زياد طه — كل حاجة في لينك واحد</title>
+<title>زياد طه</title>
 <meta name="description" content="زياد طه، مطوّر Full Stack JavaScript: شيك ليست مجاني، مجتمع مستقلين، خدمات سلة وزاتكا، والأعمال.">
-<meta name="theme-color" content="#0f3a30">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --ink:#14231f; --ink2:#4c5a55; --bg:#fbfaf6; --card:#fff; --line:#e4dfd0;
-  --green:#0f3a30; --gold:#c9a15a; --gold-soft:#f3e9d6;
-}
 html{-webkit-text-size-adjust:100%}
 body{
-  font-family:'Noto Sans Arabic','Noto Naskh Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
-  background:var(--bg); color:var(--ink); line-height:1.75; font-size:17px;
+  background:#fff;color:#242424;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+  font-size:17px;line-height:1.65;
 }
-.w{max-width:640px;margin:0 auto;padding:0 18px}
-header{background:var(--green);color:#fff;padding:22px 0 24px}
-.lang{display:flex;gap:6px;margin:0 0 20px}
-.lang button{
-  background:transparent;border:1px solid rgba(201,161,90,.75);color:#fff;border-radius:20px;
-  padding:5px 15px;font:inherit;font-size:14px;cursor:pointer;min-height:34px
+.w{max-width:680px;margin:0 auto;padding:26px 20px 56px}
+.toggle{display:flex;gap:16px;font-size:14px;margin-bottom:30px}
+.toggle button{
+  background:none;border:0;padding:0;font:inherit;color:#6b6b6b;cursor:pointer;
+  text-decoration:underline;text-underline-offset:3px
 }
-.lang button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#111}
-h1{font-size:clamp(26px,7vw,34px);line-height:1.25;letter-spacing:-.2px}
-.role{margin-top:8px;font-size:17px;color:#e8efe9}
-.stack{font-size:15px;color:#cfe0d6;letter-spacing:.3px;margin-top:2px}
-.pill{
-  display:inline-block;margin-top:14px;font-size:14px;color:#d8e4dc;
-  border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:3px 12px
-}
-main{padding:22px 0 0}
-.eyebrow{
-  font-size:13px;color:var(--ink2);letter-spacing:.2px;margin:26px 0 10px;
-  border-top:1px solid var(--line);padding-top:16px
-}
-.eyebrow:first-child{border-top:0;padding-top:0;margin-top:4px}
-a.card{
-  display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;
-  padding:16px 18px;margin:0 0 12px;text-decoration:none;color:inherit;
-  -webkit-tap-highlight-color:transparent
-}
-a.card:active{background:#f6f3ea}
-a.card .t{display:block;font-size:18px;font-weight:600;color:var(--green);line-height:1.45}
-a.card .d{display:block;font-size:15px;color:var(--ink2);margin-top:4px;line-height:1.65}
-a.card .meta{display:block;font-size:14px;color:#7a6a45;margin-top:8px;font-weight:600}
-a.card.primary{border-color:var(--gold);background:linear-gradient(180deg,#fffdf8,#fff);box-shadow:0 1px 0 rgba(201,161,90,.25) inset}
-a.card.primary .t{font-size:19px}
-.arrow{float:left;color:var(--gold);font-size:17px;line-height:1.5}
-footer{padding:26px 0 46px;color:var(--ink2);font-size:14px}
-footer .note{border-top:1px solid var(--line);padding-top:16px}
+.toggle button[aria-pressed=true]{color:#242424;font-weight:600;text-decoration:none}
+h1{font-size:28px;font-weight:500;line-height:1.25;letter-spacing:-.2px}
+.sub{margin-top:8px;color:#6b6b6b;font-size:16px;line-height:1.6}
+h2{font-size:15px;font-weight:600;color:#242424;margin:36px 0 14px}
+a.row{display:block;text-decoration:none;color:inherit;margin:0 0 24px}
+a.row + a.row{border-top:1px solid #e8e8e8;padding-top:20px}
+a.row .t{display:block;font-size:19px;font-weight:600;line-height:1.4}
+a.row .m{display:block;font-size:15px;color:#6b6b6b;line-height:1.55;margin-top:3px}
+a.row:active .t,a.row:hover .t{text-decoration:underline}
+footer{margin-top:38px;font-size:14px;color:#6b6b6b;line-height:1.6}
 .ltr{unicode-bidi:isolate;direction:ltr}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<header><div class="w">
-  <div class="lang"><button id="bAr" aria-pressed="true">العربية</button><button id="bEn" aria-pressed="false">English</button></div>
+<div class="w">
+
+  <div class="toggle"><button id="bAr" aria-pressed="true">العربية</button><button id="bEn" aria-pressed="false">English</button></div>
+
   <h1 data-l="ar">زياد طه</h1><h1 data-l="en" hidden>Ziad Taha</h1>
-  <p class="role" data-l="ar">مطوّر <span class="ltr">Full Stack JavaScript</span></p>
-  <p class="stack ltr" data-l="ar">Angular · NestJS · TypeScript</p>
-  <p class="role" data-l="en" hidden><span class="ltr">Full Stack JavaScript</span> developer. <span class="ltr">Angular</span> interfaces, <span class="ltr">NestJS</span> APIs.</p>
-  <span class="pill" data-l="ar">متاح للشغل عن بُعد</span>
-  <span class="pill" data-l="en" hidden>Available for remote work</span>
-</div></header>
+  <p class="sub" data-l="ar">مطوّر <span class="ltr">Full Stack JavaScript</span></p>
+  <p class="sub" data-l="ar">واجهات <span class="ltr">Angular</span> و<span class="ltr">NestJS</span>. متاح للشغل عن بُعد.</p>
+  <p class="sub" data-l="en" hidden><span class="ltr">Full Stack JavaScript</span> developer</p>
+  <p class="sub" data-l="en" hidden><span class="ltr">Angular</span> interfaces and <span class="ltr">NestJS</span> APIs. Available for remote work.</p>
 
-<main><div class="w">
+  <h2 data-l="ar">لو بتشتغل فريلانس أو لسه بتبدأ</h2>
+  <h2 data-l="en" hidden>If you freelance, or you are starting out</h2>
 
-  <p class="eyebrow" data-l="ar">لو بتشتغل فريلانس أو لسه بتبدأ</p>
-  <p class="eyebrow" data-l="en" hidden>If you freelance, or you are starting out</p>
-
-  <a class="card primary" href="checklist.html">
-    <span class="arrow">←</span>
+  <a class="row" href="checklist.html">
     <span class="t" data-l="ar">٧ أسئلة قبل ما تقبل أي مشروع</span>
     <span class="t" data-l="en" hidden>Seven questions before you accept a project</span>
-    <span class="d" data-l="ar">الشيك ليست اللي بيوفر عليك مشروع بياخد أسبوع وبيخلص بسعر أقل. صفحة واحدة، تفتحها وتقراها في دقيقتين.</span>
-    <span class="d" data-l="en" hidden>The checklist that saves you a project that runs a week and settles for less. One page, two minutes to read.</span>
-    <span class="meta" data-l="ar">مجاني — بدون إيميل</span>
-    <span class="meta" data-l="en" hidden>Free — no email</span>
+    <span class="m" data-l="ar">مجاني، بدون إيميل. صفحة واحدة تفتحها وتقراها في دقيقتين.</span>
+    <span class="m" data-l="en" hidden>Free, no email. One page you can open and read in two minutes.</span>
   </a>
 
-  <a class="card" href="https://discord.gg/nGTRkS6HD">
-    <span class="arrow">←</span>
+  <a class="row" href="https://discord.gg/nGTRkS6HD">
     <span class="t" data-l="ar">مجتمع المستقلين على ديسكورد</span>
     <span class="t" data-l="en" hidden>The freelancers community on Discord</span>
-    <span class="d" data-l="ar">مجتمع على ديسكورد لسه في أوله. اللي بيدخل بيلاقي مراجعة كود من مطوّرين شغالين بالفعل، وشغل زيادة لما يزيد عندهم.</span>
-    <span class="d" data-l="en" hidden>A Discord that is just starting. What is there is code review from developers who are already working, and overflow work when they have more than they can take.</span>
-    <span class="meta" data-l="ar">١٢٠ جنيه في الشهر — الدخول من اللينك ده</span>
-    <span class="meta" data-l="en" hidden>120 EGP a month — the link is the way in</span>
+    <span class="m" data-l="ar">١٢٠ جنيه في الشهر. مجتمع لسه في أوله: مراجعة كود من مطوّرين شغالين بالفعل، وشغل زيادة لما يزيد عندهم.</span>
+    <span class="m" data-l="en" hidden>120 EGP a month. A community that is just starting: code review from developers who are already working, and overflow work when they have more than they can take.</span>
   </a>
 
-  <p class="eyebrow" data-l="ar">عندك متجر سلة أو مشروع محتاج شغل</p>
-  <p class="eyebrow" data-l="en" hidden>If you run a Salla store, or you need work done</p>
+  <h2 data-l="ar">عندك متجر سلة أو مشروع محتاج شغل</h2>
+  <h2 data-l="en" hidden>If you run a Salla store, or you need work done</h2>
 
-  <a class="card" href="https://ziadtaham.github.io/shop/">
-    <span class="arrow">←</span>
+  <a class="row" href="https://ziadtaham.github.io/shop/">
     <span class="t" data-l="ar">خدمات سلة وزاتكا</span>
     <span class="t" data-l="en" hidden>Salla and ZATCA services</span>
-    <span class="d" data-l="ar">تخصيص قالب متجر سلة، وإعداد جسر زاتكا (المرحلة الثانية). كل سعر مكتوب بشموله وبما لا يشمله.</span>
-    <span class="d" data-l="en" hidden>Salla theme customization and ZATCA Phase 2 bridge setup. Every price says what it covers and what it does not.</span>
-    <span class="meta" data-l="ar">من ٦٠ دولارًا / من ١٢٠ دولارًا</span>
-    <span class="meta" data-l="en" hidden>From $60 / from $120</span>
+    <span class="m" data-l="ar">من ٦٠ دولارًا لتخصيص قالب متجر سلة، ومن ١٢٠ دولارًا لإعداد جسر زاتكا. كل سعر مكتوب بشموله وما لا يشمله.</span>
+    <span class="m" data-l="en" hidden>From $60 for Salla theme customization, from $120 for ZATCA bridge setup. Every price says what it covers and what it does not.</span>
   </a>
 
-  <a class="card" href="https://ziadtaham.github.io/ziad-taha-portfolio/case-studies.html">
-    <span class="arrow">←</span>
+  <a class="row" href="https://ziadtaham.github.io/ziad-taha-portfolio/case-studies.html">
     <span class="t" data-l="ar">الأعمال ودراسات الحالة</span>
     <span class="t" data-l="en" hidden>Work and case studies</span>
-    <span class="d" data-l="ar">كل مشروع موصوف من الكود، ومعه حدوده وما لم يُتحقق منه.</span>
-    <span class="d" data-l="en" hidden>Each project described from its code, with its limits and what is not verified.</span>
+    <span class="m" data-l="ar">كل مشروع موصوف من الكود، ومعه حدوده وما لم يُتحقق منه.</span>
+    <span class="m" data-l="en" hidden>Each project described from its code, with its limits and what is not verified.</span>
   </a>
 
-  <a class="card" href="https://ziadtaham.github.io/ziad-taha-portfolio/projects.html">
-    <span class="arrow">←</span>
+  <a class="row" href="https://ziadtaham.github.io/ziad-taha-portfolio/projects.html">
     <span class="t" data-l="ar">معرض المشاريع</span>
     <span class="t" data-l="en" hidden>Projects gallery</span>
-    <span class="d" data-l="ar">المشاريع الحقيقية والنسخ التجريبية، كل واحدة موصوفة بصدق.</span>
-    <span class="d" data-l="en" hidden>Real projects and demo builds, each described honestly.</span>
+    <span class="m" data-l="ar">المشاريع الحقيقية والنسخ التجريبية، كل واحدة موصوفة بصدق.</span>
+    <span class="m" data-l="en" hidden>Real projects and demo builds, each described honestly.</span>
   </a>
 
-  <p class="eyebrow" data-l="ar">الدليل والكود</p>
-  <p class="eyebrow" data-l="en" hidden>Proof and code</p>
+  <h2 data-l="ar">الدليل والكود</h2>
+  <h2 data-l="en" hidden>Proof and code</h2>
 
-  <a class="card" href="https://ziadtaham.github.io/ziad-taha-portfolio/contributions.html">
-    <span class="arrow">←</span>
+  <a class="row" href="https://ziadtaham.github.io/ziad-taha-portfolio/contributions.html">
     <span class="t" data-l="ar">مساهمات مفتوحة المصدر</span>
     <span class="t" data-l="en" hidden>Open-source contributions</span>
-    <span class="d" data-l="ar">طلبات دمج مدموجة في مشاريع مفتوحة المصدر، والإصلاحات الصغيرة مكتوب عليها إنها صغيرة.</span>
-    <span class="d" data-l="en" hidden>Merged pull requests in open-source projects, small fixes labelled as small.</span>
+    <span class="m" data-l="ar">طلبات دمج مدموجة في مشاريع مفتوحة المصدر، والإصلاحات الصغيرة مكتوب عليها إنها صغيرة.</span>
+    <span class="m" data-l="en" hidden>Merged pull requests in open-source projects, small fixes labelled as small.</span>
   </a>
 
-  <a class="card" href="https://github.com/ZiadtahaM">
-    <span class="arrow">←</span>
+  <a class="row" href="https://github.com/ZiadtahaM">
     <span class="t" data-l="ar"><span class="ltr">GitHub</span></span>
     <span class="t" data-l="en" hidden><span class="ltr">GitHub</span></span>
-    <span class="d" data-l="ar">الكود والمستودعات، بما فيها المشاريع اللي فوق.</span>
-    <span class="d" data-l="en" hidden>The code and the repositories, including the projects above.</span>
+    <span class="m" data-l="ar">الكود والمستودعات، بما فيها المشاريع اللي فوق.</span>
+    <span class="m" data-l="en" hidden>The code and the repositories, including the projects above.</span>
   </a>
 
-  <a class="card" href="https://ziadtaham.github.io/ziad-taha-portfolio/Ziad-Taha-CV.pdf">
-    <span class="arrow">←</span>
-    <span class="t" data-l="ar">السيرة الذاتية (PDF)</span>
-    <span class="t" data-l="en" hidden>CV (PDF)</span>
-    <span class="d" data-l="ar">نسخة PDF جاهزة للتنزيل.</span>
-    <span class="d" data-l="en" hidden>A PDF you can download.</span>
+  <a class="row" href="https://ziadtaham.github.io/ziad-taha-portfolio/Ziad-Taha-CV.pdf">
+    <span class="t" data-l="ar">السيرة الذاتية (<span class="ltr">PDF</span>)</span>
+    <span class="t" data-l="en" hidden>CV (<span class="ltr">PDF</span>)</span>
+    <span class="m" data-l="ar">نسخة جاهزة للتنزيل.</span>
+    <span class="m" data-l="en" hidden>A version you can download.</span>
   </a>
 
-</div></main>
+  <footer>
+    <p data-l="ar">كل لينك هنا بيفتح صفحة على الموقع ده أو على <span class="ltr">GitHub</span>.</p>
+    <p data-l="en" hidden>Every link here opens a page on this site or on <span class="ltr">GitHub</span>.</p>
+  </footer>
 
-<footer><div class="w">
-  <p class="note" data-l="ar">كل لينك هنا بيفتح صفحة على الموقع ده أو على <span class="ltr">GitHub</span>.</p>
-  <p class="note" data-l="en" hidden>Every link here opens a page on this site or on <span class="ltr">GitHub</span>.</p>
-</div></footer>
-
+</div>
 <script>
-var cur="ar";
 function show(l){
-  cur=l;
   document.documentElement.lang=l;
   document.documentElement.dir=(l==="ar")?"rtl":"ltr";
   document.querySelectorAll("[data-l]").forEach(function(e){e.hidden=e.dataset.l!==l});
