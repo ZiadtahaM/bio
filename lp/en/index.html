@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The freelance kit: seven documents, eleven files, in English</title>
 <meta name="description" content="Seven freelance documents, eleven files: a proposal guide and template, a scope and exclusions library, a pricing calculator. Plus a free checklist to start with.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZIAD TAHA">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://ziadtaham.github.io/bio/lp/en/">
+<meta property="og:title" content="The freelance kit: seven documents, eleven files, in English">
+<meta property="og:description" content="Seven freelance documents, eleven files: a proposal guide and template, a scope and exclusions library, a pricing calculator. Plus a free checklist to start with.">
+<meta property="og:image" content="https://ziadtaham.github.io/bio/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The freelance kit: seven documents, eleven files, in English">
+<meta name="twitter:description" content="Seven freelance documents, eleven files: a proposal guide and template, a scope and exclusions library, a pricing calculator. Plus a free checklist to start with.">
+<meta name="twitter:image" content="https://ziadtaham.github.io/bio/og-card.png">
 <style>
 :root{--bg:#0A0B0C;--ink:#ECEAE4;--muted:#9A968E;--line:#24262A;--gold:#C9A55A;--teal:#3FBFB0}
 *{box-sizing:border-box}
@@ -26,6 +39,8 @@ a.btn{display:inline-block;padding:15px 22px;text-decoration:none;border:1px sol
 a.btn.gold{border-color:var(--gold);color:#0A0B0C;background:var(--gold);font-weight:600}
 a.btn.teal{border-color:var(--teal);color:var(--teal)}
 a.btn:hover{opacity:.86}
+.lang{color:var(--teal);text-decoration:none;letter-spacing:.06em;margin-inline-start:10px;border-bottom:1px solid transparent}
+.lang:hover{border-bottom-color:var(--teal)}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
 .facts div{padding:22px 8px;text-align:center;border-left:1px solid var(--line)}
 .facts div:first-child{border-left:0}
@@ -47,7 +62,7 @@ footer a{color:var(--teal);text-decoration:none}
 </style>
 </head>
 <body>
-<header><div class="wrap"><span class="mono">ZIAD TAHA</span><span class="mono">FULL-STACK / ANGULAR + NESTJS</span></div></header>
+<header><div class="wrap"><span class="mono">ZIAD TAHA<a class="lang" id="langSwitch" href="../ar/" hreflang="ar" lang="ar">العربية</a></span><span class="mono">FULL-STACK / ANGULAR + NESTJS</span></div></header>
 <main class="wrap">
   <div class="hero">
     <p class="kicker mono">The freelance kit &middot; seven documents, eleven files</p>
@@ -109,7 +124,7 @@ footer a{color:var(--teal);text-decoration:none}
 (function(){var q=new URLSearchParams(location.search),s=(q.get('src')||'direct').replace(/[^A-Za-z0-9\-]/g,'').slice(0,32).toLowerCase()||'direct';
 try{new Image().src='https://abacus.jasoncameron.dev/hit/ziadtaham/lp-en-'+s+'?t='+Date.now()}catch(e){}
 var ls=document.querySelectorAll('a[data-out]');for(var i=0;i<ls.length;i++){try{var u=new URL(ls[i].href,location.href);u.searchParams.set('utm_source',s);u.searchParams.set('utm_medium','social');u.searchParams.set('utm_campaign','kit27');ls[i].href=u.toString()}catch(e){}}
-document.documentElement.setAttribute('data-src',s);})();
+document.documentElement.setAttribute('data-src',s);var lk=document.getElementById('langSwitch');if(lk){try{var lu=new URL(lk.href,location.href);lu.searchParams.set('src',s);lk.href=lu.toString()}catch(e){}}})();
 </script>
 </body>
 </html>
