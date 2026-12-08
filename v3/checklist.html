@@ -248,7 +248,7 @@ function show(l){
 document.getElementById("bAr").onclick=function(){show("ar")};
 document.getElementById("bEn").onclick=function(){show("en")};
 show("ar");
-(function(){var q=new URLSearchParams(location.search),s=q.get("utm_source");if(!s)return;
+(function(){var q=new URLSearchParams(location.search),s=q.get("utm_source");if(!s)return;s=s.replace(/[^A-Za-z0-9\-]/g,"").slice(0,32).toLowerCase();if(!s)return;try{new Image().src="https://abacus.jasoncameron.dev/hit/ziadtaham/chk-"+s+"?t="+Date.now()}catch(e){}
 var ls=document.querySelectorAll("a[data-kit], a[href=\"index.html\"]");
 for(var i=0;i<ls.length;i++){try{var u=new URL(ls[i].href,location.href);
 u.searchParams.set("utm_source",s);u.searchParams.set("utm_medium","social");u.searchParams.set("utm_campaign","kit27");ls[i].href=u.toString()}catch(e){}}})();
