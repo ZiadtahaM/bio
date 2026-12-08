@@ -363,5 +363,12 @@ document.getElementById("bAr").onclick=function(){show("ar")};
 document.getElementById("bEn").onclick=function(){show("en")};
 show("ar");
 </script>
+<script>
+/* click counter and source pass-through: reads ?src=, counts the visit, and carries the source on every link */
+(function(){var q=new URLSearchParams(location.search),s=(q.get('src')||'direct').replace(/[^A-Za-z0-9\-]/g,'').slice(0,32).toLowerCase()||'direct';
+try{new Image().src='https://abacus.jasoncameron.dev/hit/ziadtaham/hub-'+s+'?t='+Date.now()}catch(e){}
+var ls=document.querySelectorAll('a[href]');for(var i=0;i<ls.length;i++){var h=ls[i].getAttribute('href');if(!h||h.charAt(0)==='#')continue;try{var u=new URL(h,location.href);if(!/^https?:$/.test(u.protocol))continue;u.searchParams.set('utm_source',s);u.searchParams.set('utm_medium','social');u.searchParams.set('utm_campaign','hub');ls[i].setAttribute('href',u.toString())}catch(e){}}
+document.documentElement.setAttribute('data-src',s);})();
+</script>
 </body>
 </html>
