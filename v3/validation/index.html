@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التحقق: كل مستودع، وآخر تشغيل، ولينك التشغيل | زياد طه</title>
+<meta name="description" content="ستة مستودعات عندها بوابة فحص حقيقية على الفرع الرئيسي، وآخر تشغيل ناجح لكل واحدة بلينكه. وأربعة عندها بناء صفحة بس، ومكتوب إن ده مش اختبار.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZIAD TAHA">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:url" content="https://ziadtaham.github.io/bio/v3/validation/">
+<meta property="og:title" content="التحقق | زياد طه">
+<meta name="theme-color" content="#0A0B0C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0B0C;--ink:#ECEAE4;--muted:#9A968E;--line:#24262A;--gold:#C9A55A;--teal:#3FBFB0;--red:#D98A7A}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:400 17px/1.8 system-ui,"Segoe UI",Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;font-size:13px;color:var(--muted);gap:12px}
+header a{color:var(--teal);text-decoration:none}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;letter-spacing:.04em}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+h1{font-family:"Noto Kufi Arabic",system-ui,sans-serif;font-weight:700;font-size:clamp(25px,5vw,38px);line-height:1.45;margin:42px 0 0}
+.lede{color:var(--muted);margin-top:16px;max-width:56ch}
+h2{font-family:"Noto Kufi Arabic",system-ui,sans-serif;font-weight:500;font-size:19px;color:var(--gold);margin:46px 0 4px}
+h2+.why{color:var(--muted);font-size:14.5px;margin:0}
+ul{list-style:none;padding:0;margin:14px 0 0}
+li{border-top:1px solid var(--line);padding:18px 0}
+li:last-child{border-bottom:1px solid var(--line)}
+li h3{margin:0;font-size:17px;font-weight:700;line-height:1.5}
+li h3 a{color:var(--ink);text-decoration:none}
+li h3 a:hover{color:var(--gold)}
+li p{margin:6px 0 0;color:var(--muted);font-size:14.5px}
+.ok{color:var(--teal);font-weight:700}
+li .ev{margin-top:8px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#B9B4A8;direction:ltr;text-align:right;letter-spacing:.02em}
+li .u{display:block;margin-top:4px;color:var(--teal);font-family:ui-monospace,Menlo,monospace;font-size:12px;direction:ltr;text-align:right;word-break:break-all}
+.note{border:1px solid var(--line);border-right:3px solid var(--gold);padding:16px 18px;margin-top:26px;color:var(--muted);font-size:15px}
+.note p{margin:0}
+.note p+p{margin-top:10px}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 56px;font-size:13px;color:var(--muted)}
+footer a{color:var(--teal);text-decoration:none}
+.tog{display:flex;gap:8px;margin:26px 0 0}
+.tog button{background:transparent;border:1px solid var(--line);color:var(--muted);font:inherit;font-size:13px;padding:6px 14px;border-radius:999px;cursor:pointer}
+.tog button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#0A0B0C;font-weight:700}
+@media(max-width:480px){li .u{font-size:10.5px}li .ev{font-size:11.5px}.wrap{padding:0 18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="mono">ZIAD TAHA · VALIDATION</span><a class="mono" href="../proof/"><span data-l="ar">كل اللينكات</span><span data-l="en" hidden>All links</span></a></div></header>
+<main class="wrap">
+  <h1 data-l="ar">التحقق: كل مستودع، وآخر تشغيل، ولينك التشغيل نفسه.</h1>
+  <h1 data-l="en" hidden>Validation: each repository, its latest run, and the link to that run.</h1>
+  <div class="tog"><button id="bAr" aria-pressed="true" onclick="show('ar')">عربي</button><button id="bEn" aria-pressed="false" onclick="show('en')">English</button></div>
+
+  <p class="lede" data-l="ar">الصفحة دي مش بتقول إن الكود مثالي. بتقول حاجة واحدة بس، وكلها من <span class="ltr">GitHub Actions</span> يوم <span class="ltr">2026-12-14</span>: المستودع ده عنده بوابة فحص بتشتغل لوحدها على الفرع الرئيسي، وآخر تشغيل فيها خلص بنجاح في التاريخ المكتوب، واللينك بتاع التشغيل جنبه. افتح أي لينك واتأكد بنفسك.</p>
+  <p class="lede" data-l="en" hidden>This page does not claim the code is perfect. It claims one thing, all of it read from GitHub Actions on 14 December 2026: this repository has a check that runs on its own on the default branch, the latest run finished successfully on the date written, and the link to that run sits next to it. Open any link and check for yourself.</p>
+
+  <h2 data-l="ar">ستة عندها بوابة فحص حقيقية</h2>
+  <h2 data-l="en" hidden>Six repositories with a real gate</h2>
+  <p class="why" data-l="ar">كل واحدة فيها ملف <span class="ltr">workflow</span> على الفرع الرئيسي، مش بناء صفحة.</p>
+  <p class="why" data-l="en" hidden>Each has a workflow file on the default branch, not a page build.</p>
+  <ul data-l="ar">
+    <li>
+      <h3><a href="https://github.com/ZiadtahaM/zatca-salla-bridge">zatca-salla-bridge</a></h3>
+      <p><span class="ltr">quality.yml</span> · 55 تشغيل · آخر تشغيل ناجح <span class="ok"><span class="ltr">2026-12-13</span></span> على <span class="ltr">master</span></p>
+      <span class="u">github.com/ZiadtahaM/zatca-salla-bridge/actions/runs/49121188962</span>
+    </li>
+    <li>
+      <h3><a href="https://github.com/ZiadtahaM/salla-twilight-luxury-pro">salla-twilight-luxury-pro</a></h3>
+      <p><span class="ltr">twilight-ci.yml</span> · 39 تشغيل · آخر تشغيل ناجح <span class="ok"><span class="ltr">2026-12-10</span></span> على <span class="ltr">main</span></p>
+      <span class="u">github.com/ZiadtahaM/salla-twilight-luxury-pro/actions/runs/48556499601</span>
+    </li>
+    <li>
+      <h3><a href="https://github.com/ZiadtahaM/al-baraa-educational-platform">al-baraa-educational-platform</a></h3>
+      <p><span class="ltr">quality.yml</span> · 39 تشغيل · آخر تشغيل ناجح <span class="ok"><span class="ltr">2026-12-12</span></span> على <span class="ltr">main</span></p>
+      <span class="u">github.com/ZiadtahaM/al-baraa-educational-platform/actions/runs/48973735613</span>
+    </li>
+    <li>
+      <h3><a href="https://github.com/ZiadtahaM/FaceMark">FaceMark</a></h3>
+      <p><span class="ltr">ci.yml</span> · 40 تشغيل · آخر تشغيل ناجح <span class="ok"><span class="ltr">2026-12-09</span></span> على <span class="ltr">backend</span> (الفرع الرئيسي هناك)</p>
+      <span class="u">github.com/ZiadtahaM/FaceMark/actions/runs/48405672972</span>
+    </li>
+    <li>
+      <h3><a href="https://github.com/ZiadtahaM/nestjs-ecommerce-backend">nestjs-ecommerce-backend</a></h3>
+      <p><span class="ltr">quality.yml</span> · 16 تشغيل · آخر تشغيل ناجح <span class="ok"><span class="ltr">2026-12-11</span></span> على <span class="ltr">main</span></p>
+      <span class="u">github.com/ZiadtahaM/nestjs-ecommerce-backend/actions/runs/48763154038</span>
+    </li>
+    <li>
+      <h3><a href="https://github.com/ZiadtahaM/saraha-anonymous-platform">saraha-anonymous-platform</a></h3>
+      <p><span class="ltr">test.yml</span> · 48 تشغيل · آخر تشغيل ناجح <span class="ok"><span class="ltr">2026-12-06</span></span> على <span class="ltr">main</span></p>
+      <span class="u">github.com/ZiadtahaM/saraha-anonymous-platform/actions/runs/47659362845</span>
+    </li>
+  </ul>
+
+  <h2 data-l="ar">أربعة عندها بناء صفحة بس، وده مش اختبار</h2>
+  <h2 data-l="en" hidden>Four that only build a page, which is not a test</h2>
+  <p class="why" data-l="ar">دي مستودعات صغيرة أو صفحات عرض. اللي بيشتغل فيها هو <span class="ltr">pages build and deployment</span>، يعني الصفحة اتبنت، ومش معناه إن الكود عدّى فحص.</p>
+  <p class="why" data-l="en" hidden>These are small repositories or demo pages. What runs in them is pages build and deployment: the page built, which does not mean the code passed a check.</p>
+  <ul data-l="ar">
+    <li><h3><a href="https://github.com/ZiadtahaM/fluid-canvas">fluid-canvas</a></h3><p>بناء صفحة بس · 2 تشغيل · آخر واحد <span class="ltr">2026-12-02</span></p></li>
+    <li><h3><a href="https://github.com/ZiadtahaM/restaurant-menu-ordering-api">restaurant-menu-ordering-api</a></h3><p>بناء صفحة بس · 2 تشغيل · آخر واحد <span class="ltr">2026-12-02</span></p></li>
+    <li><h3><a href="https://github.com/ZiadtahaM/express-rest-api-architecture">express-rest-api-architecture</a></h3><p>بناء صفحة بس · تشغيل واحد · <span class="ltr">2026-12-02</span></p></li>
+    <li><h3><a href="https://github.com/ZiadtahaM/bookmark-manager">bookmark-manager</a></h3><p>بناء صفحة بس · 2 تشغيل · آخر واحد <span class="ltr">2026-12-11</span></p></li>
+  </ul>
+
+  <div class="note" data-l="ar">
+    <p>اللي مش مكتوب هنا: مش بقول إن التغطية كاملة، ولا إن كل مسار في كل مستودع متغطّي باختبار. اللي أقدر أثبته إن التشغيل اللي في اللينك خلص بنجاح في التاريخ المكتوب، وإن ملف الـ<span class="ltr">workflow</span> موجود على الفرع الرئيسي، وتقدر تفتح الاتنين.</p>
+    <p>وفي حاجة تانية: مفيش مستودع اتقفل ولا اتحذف عشان الصفحة دي تبان أحسن. اللي مكنش عنده فحص، مكتوب جنبه إنه مكنش عنده فحص.</p>
+  </div>
+  <div class="note" data-l="en" hidden>
+    <p>What this page does not say: it does not claim full coverage, or that every path in every repository is covered by a test. What I can prove is that the run behind each link finished successfully on the date written, that the workflow file exists on the default branch, and that you can open both.</p>
+    <p>And one more: no repository was archived or deleted to make this page look better. Where there is no check, the page says there is no check.</p>
+  </div>
+
+  <footer>
+    <div data-l="ar">زياد طه، مطوّر <span class="mono">Full Stack JavaScript</span>. الأرقام دي مقروءة من <span class="ltr">GitHub Actions</span> يوم <span class="ltr">2026-12-14</span>.</div>
+    <div data-l="en" hidden>Ziad Taha, <span class="mono">Full Stack JavaScript</span> developer. These figures were read from GitHub Actions on 14 December 2026.</div>
+    <div style="margin-top:10px"><a href="../proof/">كل اللينكات</a> · <a href="../github/">GitHub مقروء</a></div>
+  </footer>
+</main>
+<script>
+function show(l){
+  document.documentElement.lang=l;
+  document.documentElement.dir=(l==="ar")?"rtl":"ltr";
+  document.querySelectorAll("[data-l]").forEach(function(e){e.hidden=e.dataset.l!==l});
+  document.getElementById("bAr").setAttribute("aria-pressed",l==="ar");
+  document.getElementById("bEn").setAttribute("aria-pressed",l==="en");
+}
+</script>
+</body>
+</html>
