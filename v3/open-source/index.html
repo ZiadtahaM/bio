@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إيه اللي اتغيّر في كود مش بتاعي | زياد طه</title>
+<meta name="description" content="أربع تعديلات اندمجت في مشاريع NestJS، وأربعة لسه مفتوحة. مكتوب بالنص إن اللي اندمج تصحيحات صغيرة، واللي فيه شغل حقيقي لسه مفتوح.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZIAD TAHA">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:url" content="https://ziadtaham.github.io/bio/v3/open-source/">
+<meta property="og:title" content="إيه اللي اتغيّر في كود مش بتاعي | زياد طه">
+<meta name="theme-color" content="#0A0B0C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0B0C;--ink:#ECEAE4;--muted:#9A968E;--line:#24262A;--gold:#C9A55A;--teal:#3FBFB0;--warn:#D98A7A}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:400 17px/1.85 system-ui,"Segoe UI",Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;font-size:13px;color:var(--muted);gap:12px}
+header a{color:var(--teal);text-decoration:none}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;letter-spacing:.04em}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+h1{font-family:"Noto Kufi Arabic",system-ui,sans-serif;font-weight:700;font-size:clamp(26px,5.2vw,40px);line-height:1.4;margin:40px 0 0}
+.question{color:var(--muted);font-size:16px;margin-top:14px;max-width:52ch}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:26px}
+.proof div{background:var(--bg);padding:16px 14px}
+.proof b{display:block;font-family:ui-monospace,Menlo,monospace;font-size:22px;color:var(--teal)}
+.proof b.z{color:var(--warn)}
+.proof span{display:block;color:var(--muted);font-size:12.5px;margin-top:4px;line-height:1.5}
+h2{font-family:"Noto Kufi Arabic",system-ui,sans-serif;font-weight:500;font-size:19px;color:var(--gold);margin:46px 0 0}
+.pr{border-top:1px solid var(--line);padding:18px 0}
+.pr:last-of-type{border-bottom:1px solid var(--line)}
+.pr .t{font-size:16.5px;font-weight:700;color:#F2EFE8;line-height:1.5}
+.pr .t a{color:inherit;text-decoration:none}
+.pr .t a:hover{color:var(--gold)}
+.pr .m{margin:6px 0 0;color:var(--muted);font-size:15px}
+.pr .m b{color:var(--teal);font-weight:600}
+.pr .u{margin-top:4px;color:var(--teal);font-family:ui-monospace,Menlo,monospace;font-size:12px;direction:ltr;text-align:right;word-break:break-all}
+.note{border:1px solid var(--line);border-right:3px solid var(--warn);padding:16px 18px;margin-top:26px;color:var(--muted);font-size:15px}
+.note p{margin:0}.note p+p{margin-top:10px}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 56px;font-size:13px;color:var(--muted)}
+footer a{color:var(--teal);text-decoration:none}
+@media(max-width:520px){.wrap{padding:0 18px}.proof{grid-template-columns:1fr}.proof div{padding:12px 14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="mono">ZIAD TAHA · OPEN SOURCE</span><a class="mono" href="../proof/">كل اللينكات</a></div></header>
+<main class="wrap">
+  <h1>إيه اللي اتغيّر في كود مش بتاعي؟</h1>
+  <p class="question">ثمان تعديلات فتحتهم على مشاريع مفتوحة. أربعة اندمجوا، وأربعة لسه مفتوحين. الصفحة دي بتقول كل واحد عمل إيه، وبتقول الحقيقة اللي أقل حاجة تتقال: اللي اندمج تصحيحات صغيرة، والشغل الأكبر لسه مفتوح.</p>
+
+  <div class="proof">
+    <div><b>4</b><span>تعديلات اندمجت في مستودعات NestJS الرسمية</span></div>
+    <div><b>8</b><span>إجمالي اللي فتحته، بين مدموج ومفتوح</span></div>
+    <div><b class="z">0</b><span>ميزة كاملة اندمجت لحد النهاردة</span></div>
+  </div>
+
+  <h2>اللي اندمج</h2>
+
+  <div class="pr">
+    <div class="t"><a href="https://github.com/nestjs/swagger/pull/4328">nestjs/swagger #4328</a> — تصحيح اسم باراميتر في <span class="ltr">addGlobalResponse</span></div>
+    <p class="m"><b>اندمج</b> 2026-11-27 · المشرف أخد التعديل زي ما هو.</p>
+    <span class="u">github.com/nestjs/swagger/pull/4328</span>
+  </div>
+
+  <div class="pr">
+    <div class="t"><a href="https://github.com/nestjs/sequelize/pull/2240">nestjs/sequelize #2240</a> — تصحيح كلمة في JSDoc بتاعة <span class="ltr">getRepositoryToken</span></div>
+    <p class="m"><b>اندمج</b> 2026-11-27 · خطأ إملائي في التوثيق اللي بيقرأه كل مستخدم للمكتبة.</p>
+    <span class="u">github.com/nestjs/sequelize/pull/2240</span>
+  </div>
+
+  <div class="pr">
+    <div class="t"><a href="https://github.com/nestjs/config/pull/2507">nestjs/config #2507</a> — تصحيحات في تعليقات الاختبارات</div>
+    <p class="m"><b>اندمج</b> 2026-11-27 · التعليقات اللي بتشرح الاختبار كانت غلط، وبقت صح.</p>
+    <span class="u">github.com/nestjs/config/pull/2507</span>
+  </div>
+
+  <div class="pr">
+    <div class="t"><a href="https://github.com/nestjs/nest-cli/pull/3735">nestjs/nest-cli #3735</a> — تصحيح في JSDoc</div>
+    <p class="m"><b>اندمج</b> 2026-11-27 · نفس النوع: نص بيقرأه المطورين، اتصلح.</p>
+    <span class="u">github.com/nestjs/nest-cli/pull/3735</span>
+  </div>
+
+  <h2>اللي لسه مفتوح</h2>
+
+  <div class="pr">
+    <div class="t"><a href="https://github.com/Garyxie-ing/chattable/pull/11">chattable #11</a> — عدّاد حروف حي تحت خانة الكتابة</div>
+    <p class="m"><b>مفتوح</b> · ده اللي فيه شغل حقيقي: ميزة، مش تصحيح. لسه مستني المشرف.</p>
+    <span class="u">github.com/Garyxie-ing/chattable/pull/11</span>
+  </div>
+
+  <div class="pr">
+    <div class="t"><a href="https://github.com/flint-fyi/flint/pull/4115">flint #4115</a> — 28 قاعدة Biome ناقصة من بيانات القواعد</div>
+    <p class="m"><b>مفتوح</b> · إضافة بيانات ناقصة، مش تصحيح كلمة. لسه مفتوح.</p>
+    <span class="u">github.com/flint-fyi/flint/pull/4115</span>
+  </div>
+
+  <div class="pr">
+    <div class="t"><a href="https://github.com/typestack/class-validator/pull/2708">class-validator #2708</a> و<a href="https://github.com/typestack/class-transformer/pull/1863">class-transformer #1863</a> — تصحيحات في الـREADME</div>
+    <p class="m"><b>مفتوح</b> · تصحيحات توثيق، مستنية المشرفين.</p>
+    <span class="u">github.com/typestack/class-validator/pull/2708 · github.com/typestack/class-transformer/pull/1863</span>
+  </div>
+
+  <div class="note">
+    <p><b>اللي الصفحة دي مش بتقوله:</b> مش بتقول إني مساهم في NestJS بمعنى كبير. أربع تصحيحات نصية اندمجت، وده كل حاجة. اللي فيها كود جديد لسه مفتوح ومش مدموج، ومش هحسبه قبل ما يندمج.</p>
+    <p><b>اللي بتقوله:</b> إن فيه مشرفين في مشاريع مش بتاعتي قرأوا تعديلاتي وقبلوها، وإن الشغل اللي فيه ميزة موجود ومفتوح للقراءة. الحالة دي مقروءة من GitHub يوم <span style="white-space:nowrap">14 ديسمبر 2026</span>.</p>
+  </div>
+
+  <footer>
+    <div>زياد طه، مطوّر <span class="mono">Full Stack JavaScript</span>. الحالة مقروءة من الـAPI يوم <span style="white-space:nowrap">14 ديسمبر 2026</span>.</div>
+    <div style="margin-top:10px"><a href="../proof/">كل اللينكات</a> · <a href="../github/">GitHub مقروء</a> · <a href="../facemark/">FaceMark</a></div>
+  </footer>
+</main>
+</body>
+</html>
