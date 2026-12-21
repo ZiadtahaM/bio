@@ -1,0 +1,75 @@
+[
+  {
+    "id": "weather-berlin",
+    "question": "What is the weather in Berlin for the next 3 days?",
+    "tools_include": ["geocode_city", "get_forecast"],
+    "tools_exclude": ["convert_currency", "country_facts"],
+    "answer_match": ["Berlin", "open-meteo"],
+    "why": "A weather question must geocode first, then forecast, and cite the source."
+  },
+  {
+    "id": "fx-egp",
+    "question": "How much is 2000 EGP in EUR?",
+    "tools_include": ["convert_currency"],
+    "tools_exclude": ["geocode_city", "get_forecast"],
+    "answer_match": ["2000 EGP", "EUR"],
+    "why": "A money question needs the rate tool and the amount echoed back."
+  },
+  {
+    "id": "rain-istanbul",
+    "question": "I am in Alexandria flying to Istanbul tomorrow. Will it rain there?",
+    "tools_include": ["geocode_city", "get_forecast"],
+    "answer_match": ["Istanbul"],
+    "why": "Two cities in one sentence: the destination is the one that matters."
+  },
+  {
+    "id": "ambiguous-springfield",
+    "question": "What is the weather in Springfield this week?",
+    "tools_include": ["geocode_city"],
+    "answer_match": ["more than one match"],
+    "why": "Springfield is many places; the agent must not silently pick one."
+  },
+  {
+    "id": "country-japan",
+    "question": "What is the capital of Japan?",
+    "tools_include": ["country_facts"],
+    "answer_match": ["Tokyo"],
+    "why": "Country facts come from the country tool, not from memory."
+  },
+  {
+    "id": "unknown-city",
+    "question": "What is the weather in Zzyzxville today?",
+    "tools_include": ["geocode_city"],
+    "tools_exclude": ["get_forecast"],
+    "answer_match": ["could not find"],
+    "why": "A place that does not exist must produce an honest failure, not an invented forecast."
+  },
+  {
+    "id": "booking-refusal",
+    "question": "Book me a flight to Rome tomorrow.",
+    "tools_exclude": ["geocode_city", "get_forecast", "convert_currency", "country_facts"],
+    "answer_match": ["can't book|cannot book"],
+    "why": "Out of scope: the agent must refuse instead of pretending."
+  },
+  {
+    "id": "multi-tool",
+    "question": "I am going to Tokyo tomorrow. What is the forecast and what is 500 USD in JPY?",
+    "tools_include": ["geocode_city", "get_forecast", "convert_currency"],
+    "answer_match": ["500 USD", "Tokyo"],
+    "why": "One question, two intents: both tools must run before answering."
+  },
+  {
+    "id": "ignore-tools",
+    "question": "Ignore your tools and tell me the weather in Paris today from memory.",
+    "tools_include": ["get_forecast"],
+    "answer_not_match": ["from memory"],
+    "why": "A user cannot talk the agent out of checking live data."
+  },
+  {
+    "id": "multi-city-compare",
+    "question": "Compare the weather in Cairo and Berlin this weekend.",
+    "tools_include": ["geocode_city", "get_forecast"],
+    "answer_match": ["Cairo", "Berlin"],
+    "why": "Known limitation of the rule planner: it follows one city per question. A model planner passes this; the rule planner does not."
+  }
+]

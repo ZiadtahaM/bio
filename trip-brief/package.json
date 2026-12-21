@@ -1,0 +1,28 @@
+{
+  "name": "trip-brief",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small tool-calling LLM agent with a real eval set and readable traces.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "build:web": "esbuild web/app.ts --bundle --format=iife --minify --target=es2020 --outfile=app.js && node -e \"require('fs').copyFileSync('web/index.html','index.html')\"",
+    "typecheck": "tsc --noEmit",
+    "evals": "tsx evals/run.ts"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.25",
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.24.2",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}

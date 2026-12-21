@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Trip Brief - a small tool-calling agent</title>
+<meta name="description" content="A small agent with four read-only tools, an explicit loop, per-step traces and a real eval set." />
+<style>
+  :root { --bg:#0e1116; --panel:#161b22; --line:#232b36; --text:#e6edf3; --muted:#8b949e; --accent:#4c9aff; --bad:#f85149; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.55 -apple-system,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:800px; margin:0 auto; padding:40px 20px 80px; }
+  h1 { font-size:26px; margin:0 0 6px; letter-spacing:-0.3px; }
+  .sub { color:var(--muted); margin:0 0 22px; font-size:14px; }
+  .sub code { color:var(--text); background:var(--panel); padding:1px 5px; border-radius:4px; }
+  form { display:flex; gap:8px; }
+  input[type=text] { flex:1; padding:12px 14px; border-radius:8px; border:1px solid var(--line); background:var(--panel); color:var(--text); font-size:15px; }
+  input[type=text]:focus { outline:none; border-color:var(--accent); }
+  button { padding:12px 18px; border-radius:8px; border:0; background:var(--accent); color:#06101f; font-weight:600; font-size:15px; cursor:pointer; }
+  button:disabled { opacity:0.5; cursor:default; }
+  .examples { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 26px; }
+  .chip { font-size:13px; color:var(--muted); background:transparent; border:1px solid var(--line); padding:6px 10px; border-radius:999px; cursor:pointer; }
+  .chip:hover { color:var(--text); border-color:var(--accent); }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin-bottom:16px; }
+  .card h2 { font-size:12px; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin:0 0 10px; font-weight:600; }
+  .answer { white-space:pre-wrap; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:500; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  code, .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; }
+  .tool { color:var(--accent); }
+  .err { color:var(--bad); }
+  .muted { color:var(--muted); }
+  .meta { display:flex; gap:18px; flex-wrap:wrap; color:var(--muted); font-size:13px; }
+  .meta b { color:var(--text); font-weight:600; }
+  details summary { cursor:pointer; color:var(--muted); font-size:13px; }
+  pre { white-space:pre-wrap; word-break:break-word; background:#0b0f14; border:1px solid var(--line); border-radius:6px; padding:10px; font-size:12px; margin:8px 0 0; }
+  footer { color:var(--muted); font-size:12px; margin-top:36px; border-top:1px solid var(--line); padding-top:14px; }
+  a { color:var(--accent); }
+  .note { border-left:2px solid var(--accent); padding:10px 12px; background:#111823; border-radius:0 6px 6px 0; font-size:13px; color:var(--muted); margin:0 0 22px; }
+  .note b { color:var(--text); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Trip Brief</h1>
+  <p class="sub">A small agent with four read-only tools: <code>geocode_city</code>, <code>get_forecast</code>, <code>convert_currency</code>, <code>country_facts</code>. You see every step: the tool chosen, its arguments, its latency, the tokens, the cost.</p>
+
+  <div class="note">
+    <b>Read this first.</b> This page runs the real agent loop and the real tools with a <b>rule-based planner</b> instead of a language model, so it works for anyone with no API key and no account. The same loop runs a real model when <code>LLM_API_KEY</code> is set; nothing else changes. <a href="https://github.com/ZiadtahaM/bio/tree/main/trip-brief">Source and README</a>.
+  </div>
+
+  <form id="ask">
+    <input id="q" type="text" placeholder="What is the weather in Berlin for the next 3 days?" autocomplete="off" maxlength="400" />
+    <button id="go" type="submit">Ask</button>
+  </form>
+
+  <div class="examples" id="examples"></div>
+  <div id="out"></div>
+
+  <footer>
+    Answers come only from tool results; if a tool fails the agent says so instead of guessing. It cannot book, buy or change anything.
+    Data: open-meteo.com (geocoding, forecast), open.er-api.com (daily rates), restcountries.com. No keys, no accounts, nothing stored.
+  </footer>
+</div>
+<script src="./app.js"></script>
+</body>
+</html>
