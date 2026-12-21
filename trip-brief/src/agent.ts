@@ -48,6 +48,7 @@ export async function answer(
     { role: 'user', content: question },
   ];
   const steps: Step[] = [];
+  let stepNumber = 0;
   const usage: Usage = { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 };
   let answerText = '';
   let error: string | undefined;
@@ -58,7 +59,8 @@ export async function answer(
       planned = await planner.plan(messages, TOOL_SPECS);
     } catch (caught) {
       error = (caught as Error).message;
-      const step: Step = { n, kind: 'llm', label: 'planner failed', latency_ms: 0, error };
+      stepNumber += 1;
+      const step: Step = { n: stepNumber, kind: 'llm', label: 'planner failed', latency_ms: 0, error };
       steps.push(step);
       logStep(runId, step);
       break;
@@ -68,8 +70,9 @@ export async function answer(
     usage.completion_tokens += planned.usage.completion_tokens;
     usage.total_tokens += planned.usage.total_tokens;
 
+    stepNumber += 1;
     const llmStep: Step = {
-      n,
+      n: stepNumber,
       kind: 'llm',
       label: `${planner.name}: ${planned.label}`,
       latency_ms: planned.latencyMs,
@@ -108,8 +111,9 @@ export async function answer(
       const preview =
         serialized.length > TOOL_RESULT_CHAR_LIMIT ? `${serialized.slice(0, TOOL_RESULT_CHAR_LIMIT)}...[truncated]` : serialized;
 
+      stepNumber += 1;
       const toolStep: Step = {
-        n: steps.length + 1,
+        n: stepNumber,
         kind: 'tool',
         label: toolCall.function.name,
         latency_ms: Date.now() - toolStarted,
