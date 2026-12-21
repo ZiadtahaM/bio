@@ -12,7 +12,9 @@
     "start": "tsx src/server.ts",
     "build:web": "esbuild web/app.ts --bundle --format=iife --minify --target=es2020 --outfile=app.js && node -e \"require('fs').copyFileSync('web/index.html','index.html')\"",
     "typecheck": "tsc --noEmit",
-    "evals": "tsx evals/run.ts"
+    "evals": "tsx evals/run.ts",
+    "evals:stub": "tsx evals/run.ts --mode=stub",
+    "evals:model": "tsx evals/run.ts --mode=model"
   },
   "dependencies": {
     "express": "^4.22.3",
