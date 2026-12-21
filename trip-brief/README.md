@@ -4,6 +4,16 @@ A small agent that answers travel-prep questions by calling four read-only tools
 
 **Live demo:** https://ziadtaham.github.io/bio/trip-brief/ - open it, ask a question, and the trace under the answer shows every step.
 
+## Check it in one command
+
+```bash
+npm install
+npm run evals                   # the rule planner the live page uses: 9 of 10 pass, the failure is listed
+npm run evals -- --mode=stub    # the model planner against a scripted transport: 13 of 13, 3 tool errors handled
+```
+
+The first run is the planner on the live page. The second runs the real model planner and the real loop against a scripted stand-in that sends malformed arguments, asks for a tool that does not exist, and fails schema validation. Both print every case, every tool call, and the cases they fail.
+
 ## Read this before you judge it
 
 Two things are real and one is a stand-in. This section says exactly which is which.
